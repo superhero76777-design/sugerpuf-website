@@ -64,9 +64,20 @@
     return `<button type="button" class="${className}" ${attr}>${label}</button>`;
   }
 
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  }
+
   function findProduct(id) {
     if (id === BUNDLE_PRODUCT.id) return BUNDLE_PRODUCT;
     return EBOOKS.find((b) => b.id === id) || null;
+  }
+
+  function findProductByPayhipId(payhipId) {
+    if (BUNDLE_PRODUCT.payhipProductId === payhipId) return BUNDLE_PRODUCT;
+    return EBOOKS.find((b) => b.payhipProductId === payhipId) || null;
   }
 
   function getActivePage() {
@@ -231,6 +242,26 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
     });
+
+    // Track Payhip Buy button clicks in GA4 (begin_checkout)
+    document.addEventListener('click', (e) => {
+      const buyLink = e.target.closest('.payhip-buy-button');
+      if (!buyLink) return;
+      const product = findProductByPayhipId(buyLink.dataset.product);
+      if (!product) return;
+      trackEvent('begin_checkout', {
+        currency: 'USD',
+        value: hasPrice(product) ? product.price : undefined,
+        items: [
+          {
+            item_id: product.payhipProductId,
+            item_name: product.title,
+            price: hasPrice(product) ? product.price : undefined,
+            quantity: 1
+          }
+        ]
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -317,6 +348,7 @@
   }
 
   function openImageLightbox(preview) {
+    trackEvent('preview_page', { book_title: preview.book, caption: preview.caption });
     openModal(`
       <div class="lightbox-body">
         <img src="${preview.src}" alt="${preview.book}: ${preview.caption}" class="lightbox-img">
@@ -365,6 +397,7 @@
   function openRecipeModal(recipeId) {
     const recipe = FREE_RECIPES.find((r) => r.id === recipeId);
     if (!recipe) return;
+    trackEvent('view_recipe', { recipe_id: recipe.id, recipe_title: recipe.title });
     const paired = EBOOKS.find((b) => b.id === recipe.pairedEbookId);
 
     openModal(`
@@ -602,6 +635,17 @@
     const isBundle = product.id === BUNDLE_PRODUCT.id;
     const gallery = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : [product.image];
     document.title = `${product.title} — sugerpuf`;
+    trackEvent('view_item', {
+      currency: 'USD',
+      value: hasPrice(product) ? product.price : undefined,
+      items: [
+        {
+          item_id: product.payhipProductId,
+          item_name: product.title,
+          price: hasPrice(product) ? product.price : undefined
+        }
+      ]
+    });
 
     const chapters = isBundle
       ? EBOOKS.map((b) => ({ name: b.title, count: `${b.recipesCount} recipes, ${b.pagesCount} pages` }))
