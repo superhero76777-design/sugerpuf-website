@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebooks &amp; Bundles — sugerpuf</title>
+  <meta name="description" content="Browse all 5 launch dessert recipe ebooks and the complete bundle from sugerpuf.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-promo-bar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Digital Shop &middot; Instant PDF</span>
+        <h1>All Dessert Ebooks</h1>
+        <p>
+          Explore our 5 launch editions — with new seasonal releases added regularly.
+          Grab any individual ebook with instant Payhip checkout, or save with the complete bundle.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Filter ebooks by category">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All (5)</button>
+          <button type="button" class="filter-pill" data-filter="nobake" role="tab" aria-selected="false">No-Bake</button>
+          <button type="button" class="filter-pill" data-filter="protein" role="tab" aria-selected="false">High-Protein</button>
+          <button type="button" class="filter-pill" data-filter="smoothies" role="tab" aria-selected="false">Chia &amp; Smoothies</button>
+          <button type="button" class="filter-pill" data-filter="baked" role="tab" aria-selected="false">Viral Sweets</button>
+        </div>
+
+        <div class="ebooks-grid" id="catalog-ebooks-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bundle Section -->
+    <section class="section section--blush" id="bundle">
+      <div class="container">
+        <div class="bundle-card">
+          <div>
+            <span class="eyebrow eyebrow--butter">Launch Bundle &middot; Best Value</span>
+            <h2>The Complete sugerpuf Library</h2>
+            <p style="margin-top:12px;">
+              Prefer having every recipe in one place? Grab all 5 launch ebooks together for a single
+              one-time Payhip payment with instant lifetime downloads.
+            </p>
+            <ul class="bundle-card__list">
+              <li><span>✓</span> 200 tested dessert recipes across 249 PDF pages</li>
+              <li><span>✓</span> Instant download link emailed right after purchase</li>
+              <li><span>✓</span> Clean, mobile- and tablet-friendly reading layouts</li>
+              <li><span>✓</span> One-time payment — zero subscriptions</li>
+            </ul>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn btn--primary" data-bundle-buy>
+                Buy Bundle on Payhip
+              </button>
+              <a href="product.html?id=bundle-all-5" class="btn btn--secondary">
+                View Bundle Details
+              </a>
+            </div>
+          </div>
+          <div class="bundle-visual">
+            <div class="bundle-visual__covers">
+              <img src="assets/images/products/protein-packed-desserts/mockup-1.webp" alt="Protein-Packed Desserts">
+              <img src="assets/images/products/skip-the-oven/mockup-1.webp" alt="Skip the Oven">
+              <img src="assets/images/products/simple-sweets/mockup-1.webp" alt="Simple Sweets">
+            </div>
+            <div class="bundle-visual__price" id="catalog-bundle-price">
+              <span class="price-current" style="font-size:1.75rem;">Bundle Price Coming Soon</span>
+            </div>
+            <p style="font-size:13px;">Secure checkout powered by Payhip</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
